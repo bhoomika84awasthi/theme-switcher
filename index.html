@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <div class="theme-switcher">
+      <label for="theme-select">Theme: </label>
+      <select id="theme-select">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+<section class="intro">
+  <h2 id="intro-heading"></h2>
+  <p>
+    I am a passionate <span class="highlight">web developer</span> with expertise in building <strong>interactive, user-friendly, and responsive</strong> applications. With a strong foundation in modern web technologies, I aim to deliver <span class="highlight">exceptional digital experiences</span>.
+  </p>
+  <p>
+    In addition to web development, I enjoy exploring <span class="highlight">AI-based projects</span>, enhancing my skills, and collaborating on innovative ideas to create meaningful solutions.
+  </p>
+  <a href="#contact" class="cta">Hire Me</a>
+</section>
+
+
+    <!-- Skills Section -->
+    <section class="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">Python</div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <div class="project-card" onclick="showDetails(1)">
+          <h3>Fake Currency Detector</h3>
+          <p>AI-based system to detect counterfeit currency.</p>
+        </div>
+        <div class="project-card" onclick="showDetails(2)">
+          <h3>Portfolio Website</h3>
+          <p>Interactive portfolio with theme toggling.</p>
+        </div>
+        <div class="project-card" onclick="showDetails(3)">
+          <h3>Weather Website</h3>
+          <p>Provides weather information using live APIs.</p>
+        </div>
+      </div>
+      <!-- Project Details -->
+      <div id="project-details-1" class="project-details">
+        <h3>Fake Currency Detector</h3>
+        <p>This project uses machine learning to analyze currency notes and identify counterfeit ones. It involves training models on image data and deploying the solution as a web-based application.</p>
+      </div>
+      <div id="project-details-2" class="project-details">
+        <h3>Portfolio Website</h3>
+        <p>A professional portfolio website featuring light/dark theme toggling, responsive design, and interactive elements. Built using HTML, CSS, and JavaScript.</p>
+      </div>
+      <div id="project-details-3" class="project-details">
+        <h3>Weather Website</h3>
+        <p>A dynamic weather website that fetches real-time weather information using APIs. It displays temperature, humidity, and weather conditions for any city worldwide.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Bhoomika Awasthi. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    
+    
+    function showDetails(projectId) {
+      document.querySelectorAll('.project-details').forEach(detail => {
+        detail.classList.remove('active');
+      });
+      document.getElementById(`project-details-${projectId}`).classList.add('active');
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeSelect = document.getElementById('theme-select');
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.body.className = savedTheme;
+      themeSelect.value = savedTheme;
+
+      themeSelect.addEventListener('change', (e) => {
+        const selectedTheme = e.target.value;
+        document.body.className = selectedTheme;
+        localStorage.setItem('theme', selectedTheme);
+      });
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const introHeading = document.getElementById("intro-heading");
+  const typingText = "Hello! I'm Bhoomika Awasthi";
+  introHeading.textContent = ""; 
+
+  let index = 0;
+  const typingSpeed = 100; 
+
+  const typeWriter = () => {
+    if (index < typingText.length) {
+      introHeading.textContent += typingText.charAt(index);
+      index++;
+      setTimeout(typeWriter, typingSpeed);
+    }
+  };
+
+  typeWriter(); 
+});
+
+  </script>
+  <style>
+    
+  </style>
+</body>
+</html>
